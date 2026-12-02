@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Tests + couverture (JaCoCo, seuil 80 %)
+        run: mvn -B verify
+      - name: Programme d'exemple
+        run: java -jar target/mini-langage.jar examples/fact.ml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-jacoco
+          path: target/site/jacoco/
