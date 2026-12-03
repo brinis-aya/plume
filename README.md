@@ -5,6 +5,9 @@
 ![Tests](https://img.shields.io/badge/tests-342%20JUnit%205-brightgreen)
 ![Couverture](https://img.shields.io/badge/couverture%20lignes-97%25-brightgreen)
 
+> Projet personnel qui prolonge le module Compilation (Licence 3 Informatique, Université de Mostaganem,
+> 2024–2025, note obtenue au module : 18,5/20). Réalisé et publié sur GitHub en décembre 2026.
+
 **Plume** est un langage impératif en français, typé statiquement, avec tableaux, fonctions récursives et
 portées locales. Ce dépôt contient sa chaîne complète, écrite en Java sans aucune bibliothèque
 (JUnit seulement pour les tests) :
