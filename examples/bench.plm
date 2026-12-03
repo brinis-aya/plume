@@ -1,0 +1,6 @@
+// Banc d'essai : comparer les deux moteurs avec --temps et --arbre
+fonction fib(n: entier): entier {
+    si (n < 2) { retour n; }
+    retour fib(n - 1) + fib(n - 2);
+}
+afficher(fib(30));

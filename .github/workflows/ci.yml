@@ -16,8 +16,17 @@ jobs:
           cache: maven
       - name: Tests + couverture (JaCoCo, seuil 80 %)
         run: mvn -B verify
-      - name: Programme d'exemple
-        run: java -jar target/mini-langage.jar examples/fact.ml
+      - name: Exemples sur les deux moteurs
+        run: |
+          for f in fact premiers tri matrice mots; do
+            java -jar target/plume.jar examples/$f.plm
+            java -jar target/plume.jar --arbre examples/$f.plm
+          done
+      - name: Le fichier d'erreurs doit échouer avec 4 erreurs
+        run: |
+          set +e
+          java -jar target/plume.jar examples/erreurs.plm 2> err.txt
+          test $? -eq 1 && test "$(wc -l < err.txt)" -eq 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,21 @@
+// Textes, booléens et sortie de boucle
+var mots: texte[] = ["plume", "langage", "compilateur", "machine", "pile"];
+var trouve: booleen = faux;
+pour i de 0 jusqua taille(mots) - 1 {
+    si (mots[i] == "machine") {
+        afficher("'machine' trouvé à l'indice " + i);
+        trouve = vrai;
+        sortir;
+    }
+}
+si (!trouve) { afficher("absent"); }
+
+// FizzBuzz
+var ligne: texte = "";
+pour n de 1 jusqua 15 {
+    si (n % 15 == 0) { ligne = ligne + "FizzBuzz "; }
+    sinon si (n % 3 == 0) { ligne = ligne + "Fizz "; }
+    sinon si (n % 5 == 0) { ligne = ligne + "Buzz "; }
+    sinon { ligne = ligne + n + " "; }
+}
+afficher(ligne);

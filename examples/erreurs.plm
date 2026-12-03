@@ -1,0 +1,10 @@
+// Ce fichier contient volontairement plusieurs erreurs : elles sont toutes signalées en une fois
+fonction double(n: entier): entier {
+    retour n * 2;
+}
+
+var t: texte = double(4);
+var x: entier = 1;
+afficher(y);
+si (x) { afficher("x"); }
+sortir;

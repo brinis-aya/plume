@@ -1,0 +1,37 @@
+// Tableaux à deux dimensions : triangle de Pascal et produit de matrices
+fonction pascal(n: entier): entier[][] {
+    var lignes: entier[][] = nouveau entier[n][];
+    pour i de 0 jusqua n - 1 {
+        lignes[i] = nouveau entier[i + 1];
+        lignes[i][0] = 1;
+        lignes[i][i] = 1;
+        pour j de 1 jusqua i - 1 {
+            lignes[i][j] = lignes[i - 1][j - 1] + lignes[i - 1][j];
+        }
+    }
+    retour lignes;
+}
+
+var p: entier[][] = pascal(6);
+pour i de 0 jusqua taille(p) - 1 {
+    afficher(p[i]);
+}
+
+fonction produit(a: entier[][], b: entier[][]): entier[][] {
+    var n: entier = taille(a);
+    var m: entier = taille(b[0]);
+    var c: entier[][] = nouveau entier[n][];
+    pour i de 0 jusqua n - 1 {
+        c[i] = nouveau entier[m];
+        pour j de 0 jusqua m - 1 {
+            pour k de 0 jusqua taille(b) - 1 {
+                c[i][j] = c[i][j] + a[i][k] * b[k][j];
+            }
+        }
+    }
+    retour c;
+}
+
+var a: entier[][] = [[1, 2], [3, 4]];
+var b: entier[][] = [[5, 6], [7, 8]];
+afficher("a x b = " + produit(a, b));

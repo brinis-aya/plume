@@ -1,0 +1,56 @@
+// Tri rapide (quicksort) en place : les tableaux sont passés par référence
+fonction echanger(t: entier[], i: entier, j: entier) {
+    var tmp: entier = t[i];
+    t[i] = t[j];
+    t[j] = tmp;
+}
+
+fonction partition(t: entier[], bas: entier, haut: entier): entier {
+    var pivot: entier = t[haut];
+    var i: entier = bas - 1;
+    pour j de bas jusqua haut - 1 {
+        si (t[j] <= pivot) {
+            i = i + 1;
+            echanger(t, i, j);
+        }
+    }
+    echanger(t, i + 1, haut);
+    retour i + 1;
+}
+
+fonction trier(t: entier[], bas: entier, haut: entier) {
+    si (bas < haut) {
+        var p: entier = partition(t, bas, haut);
+        trier(t, bas, p - 1);
+        trier(t, p + 1, haut);
+    }
+}
+
+// générateur pseudo-aléatoire (congruence linéaire) pour remplir le tableau
+var graine: entier = 42;
+fonction hasard(max: entier): entier {
+    graine = (graine * 1103515245 + 12345) % 2147483648;
+    retour graine % max;
+}
+
+var t: entier[] = nouveau entier[12];
+pour i de 0 jusqua taille(t) - 1 {
+    t[i] = hasard(100);
+}
+afficher("avant : " + t);
+trier(t, 0, taille(t) - 1);
+afficher("après : " + t);
+
+// recherche dichotomique
+fonction chercher(t: entier[], x: entier): entier {
+    var g: entier = 0;
+    var d: entier = taille(t) - 1;
+    tantque (g <= d) {
+        var m: entier = (g + d) / 2;
+        si (t[m] == x) { retour m; }
+        sinon si (t[m] < x) { g = m + 1; }
+        sinon { d = m - 1; }
+    }
+    retour -1;
+}
+afficher("position de " + t[7] + " : " + chercher(t, t[7]));
