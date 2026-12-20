@@ -22,7 +22,8 @@ public enum OpCode {
     NEW_ARRAY(1),     // dépile la taille, empile un tableau rempli de constantes[k]
     INDEX_GET(0),     // dépile indice, tableau ; empile tableau[indice]
     INDEX_SET(0),     // dépile valeur, indice, tableau
-    LEN(0);           // dépile un tableau ou un texte, empile sa taille
+    LEN(0),           // dépile un tableau ou un texte, empile sa taille
+    BUILTIN(1);       // appelle Builtins.ALL[k] sur ses n arguments, empile le résultat
 
     public final int operands;
 

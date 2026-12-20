@@ -2,6 +2,7 @@ package plume.vm;
 
 import plume.LangError;
 import plume.interp.Interpreter;
+import plume.interp.Builtins;
 import plume.interp.Ops;
 
 import java.io.PrintStream;
@@ -131,6 +132,13 @@ public final class VM {
                     array[Ops.checkIndex(array.length, i, chunk.line(at), chunk.col(at))] = value;
                 }
                 case LEN -> stack[sp - 1] = Ops.taille(stack[sp - 1]);
+                case BUILTIN -> {
+                    Builtins.Builtin b = Builtins.ALL.get(code[ip++]);
+                    int n = b.params().size();
+                    Object[] args = Arrays.copyOfRange(stack, sp - n, sp);
+                    sp -= n;
+                    push(b.impl().apply(args, chunk.line(at), chunk.col(at)));
+                }
             }
         }
     }

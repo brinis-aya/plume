@@ -1,5 +1,6 @@
 package plume.semantique;
 
+import plume.interp.Builtins;
 import plume.Avertissement;
 import plume.CompileErrors;
 import plume.LangError;
@@ -52,8 +53,8 @@ public final class TypeChecker implements Expr.Visitor<Type>, Stmt.Visitor<Void>
         // 1re passe : les signatures, pour permettre la récursivité (même croisée)
         for (Stmt s : program) {
             if (!(s instanceof Stmt.Function f)) continue;
-            if (f.name.equals(TAILLE)) {
-                errors.add(new LangError("'" + TAILLE + "' est une fonction prédéfinie", f.line, f.col));
+            if (f.name.equals(TAILLE) || Builtins.index(f.name) >= 0) {
+                errors.add(new LangError("'" + f.name + "' est une fonction prédéfinie", f.line, f.col));
             } else if (functions.putIfAbsent(f.name, f) != null) {
                 errors.add(new LangError("fonction '" + f.name + "' déjà définie", f.line, f.col));
             }
@@ -276,6 +277,13 @@ public final class TypeChecker implements Expr.Visitor<Type>, Stmt.Visitor<Void>
             Type t = type(e.args.get(0));
             if (!(t instanceof Tableau) && t != TEXTE) throw new LangError("type tableau ou texte attendu, " + t + " trouvé", e.args.get(0).line, e.args.get(0).col);
             return ENTIER;
+        }
+        int b = Builtins.index(e.name);
+        if (b >= 0) {
+            Builtins.Builtin builtin = Builtins.ALL.get(b);
+            arity(builtin.name(), builtin.params().size(), e);
+            for (int i = 0; i < e.args.size(); i++) expect(builtin.params().get(i), e.args.get(i));
+            return builtin.returnType();
         }
         Stmt.Function f = functions.get(e.name);
         if (f == null) throw new LangError("fonction '" + e.name + "' non définie", e.line, e.col);

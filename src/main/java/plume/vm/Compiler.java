@@ -1,5 +1,6 @@
 package plume.vm;
 
+import plume.interp.Builtins;
 import plume.ast.Expr;
 import plume.ast.Stmt;
 import plume.semantique.TypeChecker;
@@ -261,7 +262,9 @@ public final class Compiler implements Expr.Visitor<Void>, Stmt.Visitor<Void> {
     @Override
     public Void visitCall(Expr.Call e) {
         for (Expr a : e.args) a.accept(this);
+        int b = Builtins.index(e.name);
         if (e.name.equals(TypeChecker.TAILLE)) emit(LEN, e.line, e.col);
+        else if (b >= 0) emit(BUILTIN, e.line, e.col, b);
         else emit(CALL, e.line, e.col, functionIndex.get(e.name));
         return null;
     }
