@@ -54,6 +54,7 @@ afficher("trié : " + t);          // trié : [6, 27, 32, 35, 53, 64]
 | Comparaisons | `< <= > >= == !=` (sur les tableaux, `==` compare les références) |
 | Logique | `&& \|\| !`, évaluation paresseuse |
 | Texte | `"n = " + 4 + vrai + [1, 2]` concatène si l'un des opérandes est un `texte` ; échappements `\n \t \" \\` |
+| Fonctions sur les textes | `taille(s)`, `majuscules(s)`, `minuscules(s)`, `contient(s, motif)`, `sous_texte(s, debut, fin)` (fin exclue) |
 | Conditions | `si (c) { } sinon si (c2) { } sinon { }` |
 | Boucles | `tantque (c) { }`, `pour i de 1 jusqua n { }` (bornes incluses, borne évaluée une fois), `sortir;` |
 | Fonctions | `fonction f(a: entier, t: texte[]): booleen { ... }` ; sans `: type`, elle ne retourne rien |
@@ -302,6 +303,7 @@ Les erreurs d'exécution :
 - `dépassement de capacité entière` ;
 - `indice 3 hors limites (taille 3)` ;
 - `taille de tableau négative` ;
+- `sous_texte(1, 5) hors limites (taille 3)` ;
 - `récursion trop profonde dans 'f'`.
 
 Les erreurs de compilation :
