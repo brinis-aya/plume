@@ -22,7 +22,7 @@ import static plume.ast.Type.*;
  */
 public final class TypeChecker implements Expr.Visitor<Type>, Stmt.Visitor<Void> {
 
-    /** Fonction prédéfinie : taille(t) renvoie le nombre d'éléments d'un tableau. */
+    /** Fonction prédéfinie : taille(t) renvoie le nombre d'éléments d'un tableau ou de caractères d'un texte. */
     public static final String TAILLE = "taille";
 
     /** Ce que la table des symboles retient d'une variable. */
@@ -274,7 +274,7 @@ public final class TypeChecker implements Expr.Visitor<Type>, Stmt.Visitor<Void>
         if (e.name.equals(TAILLE)) {
             arity(TAILLE, 1, e);
             Type t = type(e.args.get(0));
-            if (!(t instanceof Tableau)) throw new LangError("type tableau attendu, " + t + " trouvé", e.args.get(0).line, e.args.get(0).col);
+            if (!(t instanceof Tableau) && t != TEXTE) throw new LangError("type tableau ou texte attendu, " + t + " trouvé", e.args.get(0).line, e.args.get(0).col);
             return ENTIER;
         }
         Stmt.Function f = functions.get(e.name);

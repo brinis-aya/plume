@@ -58,6 +58,12 @@ public final class Ops {
         }
     }
 
+    /** taille(t) : longueur d'un tableau ou d'un texte. */
+    public static Long taille(Object v) {
+        // shortcut: compte les unités UTF-16 (un emoji vaut 2), passer aux code points si besoin
+        return (long) (v instanceof String s ? s.length() : ((Object[]) v).length);
+    }
+
     public static int checkIndex(int length, long i, int line, int col) {
         if (i < 0 || i >= length) throw new LangError("indice " + i + " hors limites (taille " + length + ")", line, col);
         return (int) i;

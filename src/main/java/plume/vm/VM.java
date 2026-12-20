@@ -130,7 +130,7 @@ public final class VM {
                     Object[] array = (Object[]) stack[--sp];
                     array[Ops.checkIndex(array.length, i, chunk.line(at), chunk.col(at))] = value;
                 }
-                case LEN -> stack[sp - 1] = (long) ((Object[]) stack[sp - 1]).length;
+                case LEN -> stack[sp - 1] = Ops.taille(stack[sp - 1]);
             }
         }
     }

@@ -183,7 +183,7 @@ public final class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Voi
 
     @Override
     public Object visitCall(Expr.Call e) {
-        if (e.name.equals(TypeChecker.TAILLE)) return (long) ((Object[]) evaluate(e.args.get(0))).length;
+        if (e.name.equals(TypeChecker.TAILLE)) return Ops.taille(evaluate(e.args.get(0)));
         Stmt.Function f = functions.get(e.name);
         Object[] args = e.args.stream().map(this::evaluate).toArray();
         if (depth >= MAX_APPELS) throw new LangError("récursion trop profonde dans '" + e.name + "'", e.line, e.col);

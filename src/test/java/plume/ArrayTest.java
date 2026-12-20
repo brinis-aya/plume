@@ -20,6 +20,11 @@ class ArrayTest {
     }
 
     @Test
+    void tailleDUnTexte() {
+        assertEquals("5\n0\n10\n", run("var s: texte = \"Plume\"; afficher(taille(s)); afficher(taille(\"\")); afficher(taille(s + \" VM\") + 2);"));
+    }
+
+    @Test
     void nouveauRemplitAvecLesValeursParDefaut() {
         assertEquals("[0, 0, 0]\n[faux, faux]\n[, ]\n[[], []]\n", run("""
                 afficher(nouveau entier[3]); afficher(nouveau booleen[2]);
@@ -95,7 +100,7 @@ class ArrayTest {
             "var x: entier = 3; afficher(x[0]);       => type tableau attendu, entier trouvé",
             "var t: entier[] = [1]; afficher(t[\"0\"]); => type entier attendu, texte trouvé",
             "var t: entier[] = [1]; t[0] = \"a\";     => type entier attendu, texte trouvé",
-            "afficher(taille(3));                     => type tableau attendu, entier trouvé",
+            "afficher(taille(3));                     => type tableau ou texte attendu, entier trouvé",
             "afficher(taille([1], [2]));              => la fonction 'taille' attend 1 argument(s), 2 donné(s)",
             "var m: entier[][] = nouveau entier[2];   => type entier[][] attendu, entier[] trouvé",
             "fonction taille(x: entier): entier { retour x; } => 'taille' est une fonction prédéfinie"})
