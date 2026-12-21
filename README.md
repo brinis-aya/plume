@@ -81,7 +81,7 @@ Exemples complets dans [`examples/`](examples) :
 Prérequis : JDK 21+ et Maven.
 
 ```bash
-mvn verify                                   # compile, lance les 342 tests, vérifie la couverture (≥ 80 %)
+mvn verify                                   # compile, lance les 361 tests, vérifie la couverture (≥ 80 %)
 java -jar target/plume.jar examples/tri.plm  # exécute (machine virtuelle par défaut)
 ```
 
@@ -278,16 +278,28 @@ Choix d'implémentation :
 
 ## Diagnostics
 
-Toutes les erreurs sont localisées, au format `Erreur ligne L, col C : message`. Le parser et le vérificateur
+Toutes les erreurs sont localisées, au format `Erreur ligne L, col C : message`, suivi de la ligne du source
+et d'un `^` sous la colonne fautive (les avertissements aussi). Le parser et le vérificateur
 **continuent après une erreur**, pour toutes les signaler en une seule fois :
 
 ```
 $ java -jar target/plume.jar examples/erreurs.plm
 Erreur ligne 6, col 16 : type texte attendu, entier trouvé
+  6 | var t: texte = double(4);
+    |                ^
 Erreur ligne 8, col 10 : variable 'y' non déclarée
+  8 | afficher(y);
+    |          ^
 Erreur ligne 9, col 5 : type booleen attendu, entier trouvé
+  9 | si (x) { afficher("x"); }
+    |     ^
 Erreur ligne 10, col 1 : 'sortir' en dehors d'une boucle
+ 10 | sortir;
+    | ^
 ```
+
+L'extrait vient de [`LangError.render`](src/main/java/plume/LangError.java) : les tabulations du début de ligne sont
+recopiées pour que le `^` reste aligné, et la gouttière a la largeur du plus grand numéro de ligne du fichier.
 
 - **Reprise lexicale** : un caractère invalide est signalé puis ignoré. Une séquence d'échappement inconnue
   est signalée, puis la chaîne est lue jusqu'à son guillemet fermant.
@@ -313,7 +325,7 @@ Les erreurs de compilation :
 
 ## Tests
 
-**342 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
+**361 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
 
 | Classe de test | Tests | Contenu |
 |---|---|---|
@@ -321,14 +333,15 @@ Les erreurs de compilation :
 | `ParserTest` | 24 | priorités et associativité (affichées en notation préfixée), instructions, erreurs de syntaxe |
 | `TypeCheckerTest` | 31 | erreurs de type avec message exact, portées, chemins de retour, arité, récursivité croisée |
 | `InterpreterTest` | 32 | programmes complets et leur sortie (factorielle, Fibonacci, PGCD, premiers…), erreurs d'exécution |
-| `ArrayTest` | 22 | littéraux, `nouveau`, 2D, passage par référence, bornes, erreurs de type sur les tableaux |
+| `ArrayTest` | 23 | littéraux, `nouveau`, 2D, passage par référence, bornes, erreurs de type sur les tableaux |
 | `LoopTest` | 9 | `pour` (bornes, intervalle vide, borne évaluée une fois), `sortir` dans des boucles imbriquées |
-| `DiagnosticsTest` | 10 | plusieurs erreurs en une passe, absence de cascade, avertissements |
+| `TexteTest` | 10 | fonctions prédéfinies sur les textes (`taille`, `majuscules`, `sous_texte`…) sur les deux moteurs |
+| `DiagnosticsTest` | 17 | plusieurs erreurs en une passe, absence de cascade, avertissements, extraits avec caret (tabulations, gouttière) |
 | `VmTest` | 10 | désassemblage, réutilisation des cases, court-circuit, récursion profonde, croissance de la pile |
 | `ConstantFolderTest` | 8 | pliage, code mort, sortie inchangée après optimisation |
 | `DifferentialTest` | 150 | programmes générés aléatoirement (voir ci-dessous) |
 | `SymbolTableTest` | 4 | déclaration, masquage, affectation, globales partagées |
-| `MainTest` | 15 | options de la ligne de commande, codes de sortie, tous les exemples sur les deux moteurs |
+| `MainTest` | 16 | options de la ligne de commande, codes de sortie, tous les exemples sur les deux moteurs |
 
 **Tests différentiels.** Le même programme doit donner exactement la même sortie et les mêmes erreurs, à la même position, dans les deux moteurs :
 - chaque programme des tests est exécuté **à la fois** par l'interpréteur d'arbre et par la VM, et les deux résultats sont comparés ;
