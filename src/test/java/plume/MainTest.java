@@ -37,7 +37,21 @@ class MainTest {
         Path f = dir.resolve("faux.plm");
         Files.writeString(f, "var x: texte = 1;");
         assertEquals(1, exec(f.toString()));
-        assertEquals("Erreur ligne 1, col 16 : type texte attendu, entier trouvé", err().strip());
+        assertEquals("""
+                Erreur ligne 1, col 16 : type texte attendu, entier trouvé
+                 1 | var x: texte = 1;
+                   |                ^""", err().strip());
+    }
+
+    @Test
+    void erreurDExecutionAvecExtrait(@TempDir Path dir) throws IOException {
+        Path f = dir.resolve("div.plm");
+        Files.writeString(f, "var z: entier = 0;\nafficher(10 / z);\n");
+        assertEquals(1, exec("--arbre", f.toString()));
+        assertEquals("""
+                Erreur ligne 2, col 13 : division par zéro
+                 2 | afficher(10 / z);
+                   |             ^""", err().strip());
     }
 
     @Test
@@ -84,13 +98,14 @@ class MainTest {
         Files.writeString(f, "var x: entier = 1;\nafficher(2);");
         assertEquals(0, exec(f.toString()));
         assertEquals("2\n", out());
-        assertTrue(err().contains("Avertissement ligne 1, col 1 : variable 'x' déclarée mais jamais lue"));
+        assertTrue(err().contains("Avertissement ligne 1, col 1 : variable 'x' déclarée mais jamais lue\n"
+                + " 1 | var x: entier = 1;\n   | ^"), err());
     }
 
     @Test
     void plusieursErreursSignaleesEnUneFois() {
         assertEquals(1, exec("examples/erreurs.plm"));
-        assertEquals(4, err().strip().lines().count(), err());
+        assertEquals(12, err().strip().lines().count(), err()); // 4 erreurs × (message, ligne, caret)
     }
 
     /** Tous les exemples du dépôt donnent la même sortie avec les deux moteurs. */

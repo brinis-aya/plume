@@ -62,7 +62,7 @@ public final class Main {
         }
         try {
             Plume.Compilation c = Plume.compile(source, optim);
-            c.warnings().forEach(err::println);
+            c.warnings().forEach(w -> err.println(w + LangError.extrait(source, w.line(), w.col())));
             if (ast) {
                 out.print(new AstPrinter().print(c.program()));
             } else if (bytecode) {
@@ -74,7 +74,7 @@ public final class Main {
             }
             return 0;
         } catch (LangError e) {
-            err.println(e.getMessage());
+            err.println(e.render(source));
             return 1;
         }
     }
