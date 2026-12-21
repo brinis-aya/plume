@@ -33,7 +33,8 @@ public class LangError extends RuntimeException {
         StringBuilder marge = new StringBuilder();
         // on recopie les tabulations pour que le '^' reste aligné quelle que soit leur largeur à l'écran
         for (int i = 0; i < col - 1; i++) marge.append(i < text.length() && text.charAt(i) == '\t' ? '\t' : ' ');
-        String num = String.valueOf(line);
+        // largeur du plus grand numéro du fichier : toutes les gouttières d'un même fichier sont alignées
+        String num = String.format("%" + String.valueOf(lines.length).length() + "d", line);
         return "\n " + num + " | " + text + "\n " + " ".repeat(num.length()) + " | " + marge + "^";
     }
 }

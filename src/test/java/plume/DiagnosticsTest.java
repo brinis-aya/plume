@@ -114,6 +114,12 @@ class DiagnosticsTest {
     }
 
     @Test
+    void extraitAligneLaGouttiereSurLeFichierEntier() {
+        String src = "\n".repeat(11) + "sortir;";
+        assertEquals("\n  9 | \n    | ^", LangError.extrait(src, 9, 1));
+    }
+
+    @Test
     void extraitVideSiLaLigneNExistePas() {
         assertEquals("", LangError.extrait("afficher(1);", 3, 1));
         assertEquals("", LangError.extrait("afficher(1);", 0, 1));
