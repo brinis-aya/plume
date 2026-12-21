@@ -25,4 +25,10 @@ public final class CompileErrors extends LangError {
     public String getMessage() {
         return errors.stream().map(LangError::getMessage).collect(Collectors.joining("\n"));
     }
+
+    /** Chaque erreur avec son propre extrait du source. */
+    @Override
+    public String render(String source) {
+        return errors.stream().map(e -> e.render(source)).collect(Collectors.joining("\n"));
+    }
 }

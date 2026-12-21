@@ -125,4 +125,17 @@ class DiagnosticsTest {
         LangError e = assertThrows(LangError.class, () -> Plume.run(src, System.out));
         assertEquals("Erreur ligne 1, col 12 : division par zéro\n 1 | afficher(1 / 0);\n   |            ^", e.render(src));
     }
+
+    @Test
+    void renderDePlusieursErreursDonneUnExtraitParErreur() {
+        String src = "var x: entier = \"a\";\nafficher(z);";
+        LangError e = assertThrows(LangError.class, () -> Plume.compile(src));
+        assertEquals("""
+                Erreur ligne 1, col 17 : type entier attendu, texte trouvé
+                 1 | var x: entier = "a";
+                   |                 ^
+                Erreur ligne 2, col 10 : variable 'z' non déclarée
+                 2 | afficher(z);
+                   |          ^""", e.render(src));
+    }
 }
