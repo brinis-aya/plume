@@ -95,4 +95,34 @@ class DiagnosticsTest {
     void lesAvertissementsNEmpechentPasLExecution() {
         assertEquals("ok\n", Programs.run("var x: entier = 1; afficher(\"ok\");"));
     }
+
+    @Test
+    void extraitAvecCaretSousLaColonne() {
+        assertEquals("\n 2 | var y: texte = 1;\n   |                ^",
+                LangError.extrait("var x: entier = 1;\nvar y: texte = 1;", 2, 16));
+    }
+
+    @Test
+    void extraitGardeLesTabulationsEtIgnoreLeRetourChariot() {
+        assertEquals("\n 1 | \tafficher(@);\n   | \t         ^", LangError.extrait("\tafficher(@);\r\n", 1, 11));
+    }
+
+    @Test
+    void extraitAligneLesNumerosDeLigneAPlusieursChiffres() {
+        String src = "\n".repeat(11) + "sortir;";
+        assertEquals("\n 12 | sortir;\n    | ^", LangError.extrait(src, 12, 1));
+    }
+
+    @Test
+    void extraitVideSiLaLigneNExistePas() {
+        assertEquals("", LangError.extrait("afficher(1);", 3, 1));
+        assertEquals("", LangError.extrait("afficher(1);", 0, 1));
+    }
+
+    @Test
+    void renderAjouteLExtraitAuMessage() {
+        String src = "afficher(1 / 0);";
+        LangError e = assertThrows(LangError.class, () -> Plume.run(src, System.out));
+        assertEquals("Erreur ligne 1, col 12 : division par zéro\n 1 | afficher(1 / 0);\n   |            ^", e.render(src));
+    }
 }
