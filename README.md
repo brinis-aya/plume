@@ -74,6 +74,7 @@ Exemples complets dans [`examples/`](examples) :
 - [`mots.plm`](examples/mots.plm) : textes, `sortir` et FizzBuzz ;
 - [`palindromes.plm`](examples/palindromes.plm) : palindromes sans tenir compte de la casse ni de la ponctuation ;
 - [`cesar.plm`](examples/cesar.plm) : chiffre de César et attaque par force brute ;
+- [`statistiques.plm`](examples/statistiques.plm) : découpage d'une phrase en mots, mot le plus long, recherche d'un motif ;
 - [`premiers.plm`](examples/premiers.plm) : nombres premiers et PGCD ;
 - [`erreurs.plm`](examples/erreurs.plm) : un fichier qui contient plusieurs erreurs ;
 - [`bench.plm`](examples/bench.plm) : banc d'essai des deux moteurs.

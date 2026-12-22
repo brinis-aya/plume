@@ -1,0 +1,48 @@
+// Statistiques d'un texte : découpage en mots, mot le plus long, recherche d'un motif
+fonction compter_mots(s: texte): entier {
+    var n: entier = 0;
+    var dans_mot: booleen = faux;
+    pour i de 0 jusqua taille(s) - 1 {
+        var espace: booleen = sous_texte(s, i, i + 1) == " ";
+        si (!espace && !dans_mot) { n = n + 1; }
+        dans_mot = !espace;
+    }
+    retour n;
+}
+
+fonction decouper(s: texte): texte[] {
+    var mots: texte[] = nouveau texte[compter_mots(s)];
+    var k: entier = 0;
+    var debut: entier = 0;
+    pour i de 0 jusqua taille(s) {
+        // la fin du texte termine le dernier mot ('||' n'évalue pas sous_texte hors limites)
+        si (i == taille(s) || sous_texte(s, i, i + 1) == " ") {
+            si (i > debut) {
+                mots[k] = sous_texte(s, debut, i);
+                k = k + 1;
+            }
+            debut = i + 1;
+        }
+    }
+    retour mots;
+}
+
+fonction capitaliser(mot: texte): texte {
+    retour majuscules(sous_texte(mot, 0, 1)) + minuscules(sous_texte(mot, 1, taille(mot)));
+}
+
+var phrase: texte = "la machine  virtuelle execute le bytecode de la machine a pile";
+var mots: texte[] = decouper(phrase);
+afficher(taille(mots) + " mots : " + mots);
+
+var plus_long: texte = "";
+var titre: texte = "";
+var avec_ch: entier = 0;
+pour i de 0 jusqua taille(mots) - 1 {
+    si (taille(mots[i]) > taille(plus_long)) { plus_long = mots[i]; }
+    si (contient(mots[i], "ch")) { avec_ch = avec_ch + 1; }
+    titre = titre + capitaliser(mots[i]) + " ";
+}
+afficher("mot le plus long : " + plus_long + " (" + taille(plus_long) + " lettres)");
+afficher("mots contenant 'ch' : " + avec_ch);
+afficher("titre : " + titre);

@@ -18,7 +18,7 @@ jobs:
         run: mvn -B verify
       - name: Exemples sur les deux moteurs
         run: |
-          for f in fact premiers tri matrice mots palindromes cesar; do
+          for f in fact premiers tri matrice mots palindromes cesar statistiques; do
             java -jar target/plume.jar examples/$f.plm
             java -jar target/plume.jar --arbre examples/$f.plm
           done

@@ -110,7 +110,7 @@ class MainTest {
 
     /** Tous les exemples du dépôt donnent la même sortie avec les deux moteurs. */
     @ParameterizedTest
-    @ValueSource(strings = {"fact", "premiers", "tri", "matrice", "mots", "palindromes", "cesar"})
+    @ValueSource(strings = {"fact", "premiers", "tri", "matrice", "mots", "palindromes", "cesar", "statistiques"})
     void exemplesIdentiquesSurLesDeuxMoteurs(String name) throws IOException {
         String src = Files.readString(Path.of("examples/" + name + ".plm"));
         Programs.Result vm = Programs.exec(src, Plume.Moteur.VM, true);
