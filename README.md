@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/brinis-aya/plume/actions/workflows/ci.yml/badge.svg)](https://github.com/brinis-aya/plume/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-blue)
-![Tests](https://img.shields.io/badge/tests-342%20JUnit%205-brightgreen)
+![Tests](https://img.shields.io/badge/tests-364%20JUnit%205-brightgreen)
 ![Couverture](https://img.shields.io/badge/couverture%20lignes-97%25-brightgreen)
 
 > Projet personnel qui prolonge le module Compilation (Licence 3 Informatique, Université de Mostaganem,
@@ -84,7 +84,7 @@ Exemples complets dans [`examples/`](examples) :
 Prérequis : JDK 21+ et Maven.
 
 ```bash
-mvn verify                                   # compile, lance les 361 tests, vérifie la couverture (≥ 80 %)
+mvn verify                                   # compile, lance les 364 tests, vérifie la couverture (≥ 80 %)
 java -jar target/plume.jar examples/tri.plm  # exécute (machine virtuelle par défaut)
 ```
 
@@ -328,7 +328,7 @@ Les erreurs de compilation :
 
 ## Tests
 
-**361 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
+**364 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
 
 | Classe de test | Tests | Contenu |
 |---|---|---|
@@ -344,7 +344,7 @@ Les erreurs de compilation :
 | `ConstantFolderTest` | 8 | pliage, code mort, sortie inchangée après optimisation |
 | `DifferentialTest` | 150 | programmes générés aléatoirement (voir ci-dessous) |
 | `SymbolTableTest` | 4 | déclaration, masquage, affectation, globales partagées |
-| `MainTest` | 16 | options de la ligne de commande, codes de sortie, tous les exemples sur les deux moteurs |
+| `MainTest` | 19 | options de la ligne de commande, codes de sortie, tous les exemples sur les deux moteurs |
 
 **Tests différentiels.** Le même programme doit donner exactement la même sortie et les mêmes erreurs, à la même position, dans les deux moteurs :
 - chaque programme des tests est exécuté **à la fois** par l'interpréteur d'arbre et par la VM, et les deux résultats sont comparés ;
