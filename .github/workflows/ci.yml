@@ -26,7 +26,7 @@ jobs:
         run: |
           set +e
           java -jar target/plume.jar examples/erreurs.plm 2> err.txt
-          test $? -eq 1 && test "$(wc -l < err.txt)" -eq 4
+          test $? -eq 1 && test "$(grep -c '^Erreur ligne' err.txt)" -eq 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
