@@ -1,0 +1,31 @@
+// Palindromes : on ignore la casse, les espaces et la ponctuation
+var lettres: texte = "abcdefghijklmnopqrstuvwxyz";
+
+fonction normaliser(s: texte): texte {
+    var bas: texte = minuscules(s);
+    var r: texte = "";
+    pour i de 0 jusqua taille(bas) - 1 {
+        var c: texte = sous_texte(bas, i, i + 1);
+        si (contient(lettres, c)) { r = r + c; }
+    }
+    retour r;
+}
+
+fonction inverser(s: texte): texte {
+    var r: texte = "";
+    pour i de 0 jusqua taille(s) - 1 {
+        r = sous_texte(s, i, i + 1) + r;
+    }
+    retour r;
+}
+
+fonction palindrome(s: texte): booleen {
+    var n: texte = normaliser(s);
+    retour n == inverser(n);
+}
+
+var phrases: texte[] = ["Kayak", "Engage le jeu, que je le gagne !", "Plume", "Esope reste ici et se repose"];
+pour i de 0 jusqua taille(phrases) - 1 {
+    si (palindrome(phrases[i])) { afficher(phrases[i] + " : palindrome"); }
+    sinon { afficher(phrases[i] + " : non (" + inverser(normaliser(phrases[i])) + ")"); }
+}

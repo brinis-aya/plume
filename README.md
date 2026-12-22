@@ -72,6 +72,7 @@ Exemples complets dans [`examples/`](examples) :
 - [`tri.plm`](examples/tri.plm) : tri rapide et recherche dichotomique ;
 - [`matrice.plm`](examples/matrice.plm) : triangle de Pascal et produit de matrices ;
 - [`mots.plm`](examples/mots.plm) : textes, `sortir` et FizzBuzz ;
+- [`palindromes.plm`](examples/palindromes.plm) : palindromes sans tenir compte de la casse ni de la ponctuation ;
 - [`premiers.plm`](examples/premiers.plm) : nombres premiers et PGCD ;
 - [`erreurs.plm`](examples/erreurs.plm) : un fichier qui contient plusieurs erreurs ;
 - [`bench.plm`](examples/bench.plm) : banc d'essai des deux moteurs.
