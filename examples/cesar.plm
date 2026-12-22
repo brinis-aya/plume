@@ -1,0 +1,42 @@
+// Chiffre de César : chaque lettre est décalée de 'cle' rangs dans l'alphabet
+var alphabet: texte = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+// rang de la lettre c dans l'alphabet, ou -1 si c n'est pas une lettre
+fonction rang(c: texte): entier {
+    pour i de 0 jusqua taille(alphabet) - 1 {
+        si (sous_texte(alphabet, i, i + 1) == c) { retour i; }
+    }
+    retour -1;
+}
+
+fonction chiffrer(message: texte, cle: entier): texte {
+    var s: texte = majuscules(message);
+    var r: texte = "";
+    pour i de 0 jusqua taille(s) - 1 {
+        var c: texte = sous_texte(s, i, i + 1);
+        var k: entier = rang(c);
+        si (k >= 0) {
+            var d: entier = (k + cle) % 26;
+            c = sous_texte(alphabet, d, d + 1);
+        }
+        r = r + c;
+    }
+    retour r;
+}
+
+// déchiffrer, c'est finir le tour de l'alphabet
+fonction dechiffrer(message: texte, cle: entier): texte {
+    retour chiffrer(message, 26 - cle);
+}
+
+var secret: texte = chiffrer("Bonjour, le zoo ouvre a 9 h !", 3);
+afficher("chiffré   : " + secret);
+afficher("déchiffré : " + dechiffrer(secret, 3));
+
+// attaque par force brute : on essaie les clés jusqu'à reconnaître un mot attendu
+pour cle de 1 jusqua 25 {
+    si (contient(dechiffrer(secret, cle), "BONJOUR")) {
+        afficher("clé trouvée : " + cle);
+        sortir;
+    }
+}
