@@ -77,12 +77,29 @@ class TexteTest {
                 """));
     }
 
+    @Test
+    void remplacer() {
+        assertEquals("bonono\nbnn\nbanana\na-b-c\n", run("""
+                afficher(remplacer("banana", "a", "o"));
+                afficher(remplacer("banana", "a", ""));
+                afficher(remplacer("banana", "x", "o"));
+                afficher(remplacer("a.b.c", ".", "-"));
+                """));
+    }
+
+    /** Un motif vide est trouvé avant chaque caractère et à la fin. */
+    @Test
+    void remplacerUnMotifVide() {
+        assertEquals("-a-b-\n", run("afficher(remplacer(\"ab\", \"\", \"-\"));"));
+    }
+
     @ParameterizedTest(name = "{0}")
     @CsvSource(delimiterString = "=>", value = {
             "afficher(majuscules(3));             => type texte attendu, entier trouvé",
             "afficher(contient(\"a\"));           => la fonction 'contient' attend 2 argument(s), 1 donné(s)",
             "afficher(sous_texte(\"a\", 0, vrai)); => type entier attendu, booleen trouvé",
             "afficher(position(\"a\", 1));         => type texte attendu, entier trouvé",
+            "afficher(remplacer(\"a\", \"b\"));     => la fonction 'remplacer' attend 3 argument(s), 2 donné(s)",
             "var x: entier = majuscules(\"a\");   => type entier attendu, texte trouvé",
             "fonction contient(x: entier): entier { retour x; } => 'contient' est une fonction prédéfinie"})
     void erreursDeType(String src, String detail) {

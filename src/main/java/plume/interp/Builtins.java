@@ -33,7 +33,10 @@ public final class Builtins {
                     Builtins::sousTexte),
             // indice de la première occurrence, ou -1 (un entier Plume est un Long)
             new Builtin("position", List.of(Type.TEXTE, Type.TEXTE), Type.ENTIER,
-                    (a, l, c) -> (long) ((String) a[0]).indexOf((String) a[1])));
+                    (a, l, c) -> (long) ((String) a[0]).indexOf((String) a[1])),
+            // toutes les occurrences, motif pris littéralement (pas une expression régulière)
+            new Builtin("remplacer", List.of(Type.TEXTE, Type.TEXTE, Type.TEXTE), Type.TEXTE,
+                    (a, l, c) -> ((String) a[0]).replace((String) a[1], (String) a[2])));
 
     /** Indice dans ALL, ou -1 si ce n'est pas une fonction prédéfinie. */
     public static int index(String name) {
