@@ -30,7 +30,10 @@ public final class Builtins {
             new Builtin("contient", List.of(Type.TEXTE, Type.TEXTE), Type.BOOLEEN,
                     (a, l, c) -> ((String) a[0]).contains((String) a[1])),
             new Builtin("sous_texte", List.of(Type.TEXTE, Type.ENTIER, Type.ENTIER), Type.TEXTE,
-                    Builtins::sousTexte));
+                    Builtins::sousTexte),
+            // indice de la première occurrence, ou -1 (un entier Plume est un Long)
+            new Builtin("position", List.of(Type.TEXTE, Type.TEXTE), Type.ENTIER,
+                    (a, l, c) -> (long) ((String) a[0]).indexOf((String) a[1])));
 
     /** Indice dans ALL, ou -1 si ce n'est pas une fonction prédéfinie. */
     public static int index(String name) {

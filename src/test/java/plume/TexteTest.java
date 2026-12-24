@@ -57,11 +57,32 @@ class TexteTest {
         assertTrue(error("afficher(sous_texte(\"abc\", -1, 1));").endsWith("sous_texte(-1, 1) hors limites (taille 3)"));
     }
 
+    @Test
+    void position() {
+        assertEquals("1\n-1\n0\n", run("""
+                afficher(position("banane", "an"));
+                afficher(position("banane", "x"));
+                afficher(position("banane", ""));
+                """));
+    }
+
+    /** Le résultat est un vrai entier : arithmétique, comparaison et indice de sous_texte. */
+    @Test
+    void positionDansUnCalcul() {
+        assertEquals("plume\nexemple.fr\nvrai\n", run("""
+                var mail: texte = "plume@exemple.fr";
+                var p: entier = position(mail, "@");
+                afficher(sous_texte(mail, 0, p)); afficher(sous_texte(mail, p + 1, taille(mail)));
+                afficher(position(mail, "#") == -1);
+                """));
+    }
+
     @ParameterizedTest(name = "{0}")
     @CsvSource(delimiterString = "=>", value = {
             "afficher(majuscules(3));             => type texte attendu, entier trouvé",
             "afficher(contient(\"a\"));           => la fonction 'contient' attend 2 argument(s), 1 donné(s)",
             "afficher(sous_texte(\"a\", 0, vrai)); => type entier attendu, booleen trouvé",
+            "afficher(position(\"a\", 1));         => type texte attendu, entier trouvé",
             "var x: entier = majuscules(\"a\");   => type entier attendu, texte trouvé",
             "fonction contient(x: entier): entier { retour x; } => 'contient' est une fonction prédéfinie"})
     void erreursDeType(String src, String detail) {
