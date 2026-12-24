@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/brinis-aya/plume/actions/workflows/ci.yml/badge.svg)](https://github.com/brinis-aya/plume/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-blue)
-![Tests](https://img.shields.io/badge/tests-364%20JUnit%205-brightgreen)
+![Tests](https://img.shields.io/badge/tests-370%20JUnit%205-brightgreen)
 ![Couverture](https://img.shields.io/badge/couverture%20lignes-97%25-brightgreen)
 
 > Projet personnel qui prolonge le module Compilation (Licence 3 Informatique, Université de Mostaganem,
@@ -54,7 +54,7 @@ afficher("trié : " + t);          // trié : [6, 27, 32, 35, 53, 64]
 | Comparaisons | `< <= > >= == !=` (sur les tableaux, `==` compare les références) |
 | Logique | `&& \|\| !`, évaluation paresseuse |
 | Texte | `"n = " + 4 + vrai + [1, 2]` concatène si l'un des opérandes est un `texte` ; échappements `\n \t \" \\` |
-| Fonctions sur les textes | `taille(s)`, `majuscules(s)`, `minuscules(s)`, `contient(s, motif)`, `sous_texte(s, debut, fin)` (fin exclue) |
+| Fonctions sur les textes | `taille(s)`, `majuscules(s)`, `minuscules(s)`, `contient(s, motif)`, `sous_texte(s, debut, fin)` (fin exclue), `position(s, motif)` (première occurrence, à partir de 0, ou `-1`), `remplacer(s, a, b)` (toutes les occurrences) |
 | Conditions | `si (c) { } sinon si (c2) { } sinon { }` |
 | Boucles | `tantque (c) { }`, `pour i de 1 jusqua n { }` (bornes incluses, borne évaluée une fois), `sortir;` |
 | Fonctions | `fonction f(a: entier, t: texte[]): booleen { ... }` ; sans `: type`, elle ne retourne rien |
@@ -84,7 +84,7 @@ Exemples complets dans [`examples/`](examples) :
 Prérequis : JDK 21+ et Maven.
 
 ```bash
-mvn verify                                   # compile, lance les 364 tests, vérifie la couverture (≥ 80 %)
+mvn verify                                   # compile, lance les 370 tests, vérifie la couverture (≥ 80 %)
 java -jar target/plume.jar examples/tri.plm  # exécute (machine virtuelle par défaut)
 ```
 
@@ -328,7 +328,7 @@ Les erreurs de compilation :
 
 ## Tests
 
-**364 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
+**370 tests JUnit 5**. Couverture JaCoCo : **97 % des lignes et 96 % des branches**. Le build échoue si la couverture passe sous 80 %.
 
 | Classe de test | Tests | Contenu |
 |---|---|---|
@@ -338,7 +338,7 @@ Les erreurs de compilation :
 | `InterpreterTest` | 32 | programmes complets et leur sortie (factorielle, Fibonacci, PGCD, premiers…), erreurs d'exécution |
 | `ArrayTest` | 23 | littéraux, `nouveau`, 2D, passage par référence, bornes, erreurs de type sur les tableaux |
 | `LoopTest` | 9 | `pour` (bornes, intervalle vide, borne évaluée une fois), `sortir` dans des boucles imbriquées |
-| `TexteTest` | 10 | fonctions prédéfinies sur les textes (`taille`, `majuscules`, `sous_texte`…) sur les deux moteurs |
+| `TexteTest` | 16 | fonctions prédéfinies sur les textes (`taille`, `majuscules`, `sous_texte`, `position`, `remplacer`…) sur les deux moteurs |
 | `DiagnosticsTest` | 17 | plusieurs erreurs en une passe, absence de cascade, avertissements, extraits avec caret (tabulations, gouttière) |
 | `VmTest` | 10 | désassemblage, réutilisation des cases, court-circuit, récursion profonde, croissance de la pile |
 | `ConstantFolderTest` | 8 | pliage, code mort, sortie inchangée après optimisation |
