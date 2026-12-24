@@ -1,20 +1,12 @@
 // Chiffre de César : chaque lettre est décalée de 'cle' rangs dans l'alphabet
 var alphabet: texte = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-// rang de la lettre c dans l'alphabet, ou -1 si c n'est pas une lettre
-fonction rang(c: texte): entier {
-    pour i de 0 jusqua taille(alphabet) - 1 {
-        si (sous_texte(alphabet, i, i + 1) == c) { retour i; }
-    }
-    retour -1;
-}
-
 fonction chiffrer(message: texte, cle: entier): texte {
     var s: texte = majuscules(message);
     var r: texte = "";
     pour i de 0 jusqua taille(s) - 1 {
         var c: texte = sous_texte(s, i, i + 1);
-        var k: entier = rang(c);
+        var k: entier = position(alphabet, c); // -1 si c n'est pas une lettre
         si (k >= 0) {
             var d: entier = (k + cle) % 26;
             c = sous_texte(alphabet, d, d + 1);
